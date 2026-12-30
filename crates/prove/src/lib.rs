@@ -27,12 +27,15 @@ pub fn prove_with_metadata(
             #[cfg(feature = "azure")]
             azure::create_quote(input_data)?
         }
+        AttestationType::SelfHostedSnp => return Err(ProveError::SnpUnsupported),
     };
     Ok(AttestationEvidence { quote, platform })
 }
 
 #[derive(Error, Debug)]
 pub enum ProveError {
+    #[error("SEV-SNP is only supported for measurement")]
+    SnpUnsupported,
     #[cfg(not(feature = "azure"))]
     #[error("Azure attestation requested but `azure` feature is not enabled")]
     AzureFeatureDisabled,

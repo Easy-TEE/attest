@@ -27,11 +27,13 @@ prost = { version = "0.14", optional = true }
 fatfs = { version = "0.3.6", default-features = false, features = ["std", "alloc"], optional = true }
 flate2 = { version = "1.1.9", optional = true }
 tar = { version = "0.4.46", optional = true }
+sev = { version = "9", default-features = false, features = ["snp", "crypto_nossl"], optional = true }
 
 [features]
 default = ["image", "platform", "google-firmware"]
 image = ["dep:object", "dep:authenticode", "dep:fatfs", "dep:flate2", "dep:tar", "dep:crc32fast", "dep:serde_json", "ureq?/gzip"]
 platform = []
+snp = ["dep:sev"]
 google-firmware = ["dep:ureq", "dep:rsa", "dep:x509-parser", "dep:prost"]
 
 [lints]

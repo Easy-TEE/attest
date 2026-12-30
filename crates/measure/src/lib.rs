@@ -8,6 +8,8 @@ pub mod dcap;
 pub mod event;
 #[cfg(feature = "platform")]
 pub mod platform;
+#[cfg(feature = "snp")]
+pub mod snp;
 #[cfg(feature = "image")]
 pub mod uki;
 
@@ -34,5 +36,6 @@ pub fn measure(uki_data: &[u8]) -> Result<PortableMeasurements, UkiError> {
     Ok(PortableMeasurements {
         azure: Some(azure::measure(&uki).finalize()),
         dcap: dcap::measure(&uki),
+        snp: Some(uki.snp_image_hashes()),
     })
 }

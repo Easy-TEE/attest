@@ -9,6 +9,7 @@ use sha2::{Digest, Sha384};
 #[test]
 fn measures_the_normalized_command_line() {
     let uki = Uki {
+        file_sha256: [0; 32],
         size: 4096,
         sections: vec![UkiSection {
             name: ".initrd".into(),

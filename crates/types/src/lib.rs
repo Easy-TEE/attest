@@ -12,6 +12,7 @@ pub enum AttestationType {
     GcpTdx,
     AzureTdx,
     SelfHostedTdx,
+    SelfHostedSnp,
 }
 
 impl AttestationType {
@@ -20,6 +21,7 @@ impl AttestationType {
             Self::GcpTdx => "gcp-tdx",
             Self::AzureTdx => "azure-tdx",
             Self::SelfHostedTdx => "self-hosted-tdx",
+            Self::SelfHostedSnp => "self-hosted-snp",
         }
     }
 }
@@ -117,11 +119,32 @@ pub struct DcapRegisters {
     pub rtmr2: [u8; 48],
 }
 
+/// Image-specific hash for SEV-SNP guests that QEMU boots directly
+/// Combined with firmware and vCPU state at verify time to reconstruct the
+/// launch digest
+#[serde_as]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SnpImageHashes {
+    #[serde_as(as = "Hex")]
+    pub uki_sha256: [u8; 32],
+}
+
+/// Launch digest of one SEV-SNP guest configuration
+#[serde_as]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SnpRegisters {
+    #[serde_as(as = "Hex")]
+    pub launch_digest: [u8; 48],
+}
+
 /// Contains only measurement values that depend on the image
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PortableMeasurements {
     pub azure: Option<AzureRegisters>,
     pub dcap: DcapImageHashes,
+    /// Absent in files written before SEV-SNP support
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub snp: Option<SnpImageHashes>,
 }
 
 /// Output of `attest measure` command
@@ -132,4 +155,5 @@ pub enum MeasurementOutput {
     Portable(Box<PortableMeasurements>),
     Dcap(DcapRegisters),
     Azure(AzureRegisters),
+    Snp(SnpRegisters),
 }

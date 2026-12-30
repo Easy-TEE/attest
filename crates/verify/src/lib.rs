@@ -42,6 +42,9 @@ pub fn verify_at(
     time: u64,
 ) -> Result<[u8; 64], VerifyError> {
     match (expected, evidence.platform.attestation_type) {
+        (MeasurementOutput::Snp(_), _) | (_, AttestationType::SelfHostedSnp) => {
+            Err(VerifyError::SnpUnsupported)
+        }
         #[cfg(feature = "azure")]
         (MeasurementOutput::Portable(p), AttestationType::AzureTdx) => {
             let azure = p.azure.as_ref().ok_or(VerifyError::PlatformMismatch)?;
@@ -200,6 +203,8 @@ pub fn verify_azure_at(
 
 #[derive(Error, Debug)]
 pub enum VerifyError {
+    #[error("SEV-SNP is only supported for measurement")]
+    SnpUnsupported,
     #[error("Platform of evidence does not match expected measurement type")]
     PlatformMismatch,
     #[error("Register mismatch: {}", .0.join(", "))]
