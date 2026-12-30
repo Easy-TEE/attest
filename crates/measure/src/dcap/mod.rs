@@ -115,7 +115,7 @@ pub struct ExpectedDcapRegisters {
 
 #[derive(Error, Debug)]
 pub enum ReconstructError {
-    #[error("Azure attestations have no DCAP registers")]
+    #[error("Platform has no DCAP registers")]
     NotDcap,
     #[error("platform metadata missing ACPI hashes")]
     MissingAcpi,
@@ -165,6 +165,8 @@ pub fn expected_dcap_registers(
             };
             Ok(ExpectedDcapRegisters { mrtd, rtmr0, rtmr1, rtmr2 })
         }
-        AttestationType::AzureTdx => Err(ReconstructError::NotDcap),
+        AttestationType::AzureTdx | AttestationType::SelfHostedSnp => {
+            Err(ReconstructError::NotDcap)
+        }
     }
 }

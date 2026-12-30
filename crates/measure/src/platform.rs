@@ -22,6 +22,19 @@ pub fn metadata() -> Result<PlatformMetadata, PlatformError> {
 
 /// Read system specs for a given platform, skipping DMI-based detection
 pub fn metadata_for(attestation_type: AttestationType) -> Result<PlatformMetadata, PlatformError> {
+    // The launch digest covers none of the fields below, so do not depend
+    // on SMBIOS tables and disks here
+    if attestation_type == AttestationType::SelfHostedSnp {
+        return Ok(PlatformMetadata {
+            attestation_type,
+            ram_bytes: 0,
+            num_disks: 0,
+            acpi: None,
+            smbios_handoff: None,
+            dm_verity_boot: false,
+        });
+    }
+
     let (acpi, smbios_handoff, dm_verity_boot) = match attestation_type {
         AttestationType::GcpTdx | AttestationType::SelfHostedTdx => {
             let info = ccel::read_ccel()?;
@@ -51,7 +64,7 @@ pub fn metadata_for(attestation_type: AttestationType) -> Result<PlatformMetadat
     })
 }
 
-/// Identify the host platform from DMI/SMBIOS strings
+/// Identify the host platform from DMI/SMBIOS strings and guest devices
 pub fn detect() -> AttestationType {
     const DMI_FIELDS: &[&str] =
         &["product_name", "sys_vendor", "board_vendor", "bios_vendor", "product_version"];
@@ -63,6 +76,9 @@ pub fn detect() -> AttestationType {
         if s.starts_with("Hyper-V") {
             return AttestationType::AzureTdx;
         }
+    }
+    if std::path::Path::new("/dev/sev-guest").exists() {
+        return AttestationType::SelfHostedSnp;
     }
     AttestationType::SelfHostedTdx
 }

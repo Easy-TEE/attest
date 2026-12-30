@@ -18,6 +18,7 @@ pub enum UkiError {
 /// Parsed UKI with pre-computed digests
 pub struct Uki {
     pub size: u64,
+    pub file_sha256: [u8; 32],
     pub sections: Vec<UkiSection>,
     pub authenticode_sha384: [u8; 48],
     pub authenticode_sha256: [u8; 32],
@@ -109,6 +110,7 @@ impl Uki {
 
         Ok(Uki {
             size: data.len() as u64,
+            file_sha256: Sha256::digest(data).into(),
             authenticode_sha384: pe_authenticode_sha384(data)?,
             authenticode_sha256: pe_authenticode_sha256(data)?,
             kernel_authenticode_sha384,
@@ -123,6 +125,12 @@ impl Uki {
 
     pub fn section(&self, name: &str) -> Option<&UkiSection> {
         self.sections.iter().find(|s| s.name == name)
+    }
+
+    /// Hash that QEMU puts in the measured SEV-SNP kernel hashes page when
+    /// it boots this UKI with `-kernel`
+    pub fn snp_image_hashes(&self) -> types::SnpImageHashes {
+        types::SnpImageHashes { uki_sha256: self.file_sha256 }
     }
 
     /// Returns true if systemd stub is recent enough to measure PE sections

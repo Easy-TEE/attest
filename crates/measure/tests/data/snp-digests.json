@@ -1,0 +1,77 @@
+{
+  "uki_sha256": "1a2c12838769f173e7359591e09d17594bc6135fd32680d9372b4a08c7f8785a",
+  "firmware": {
+    "digest": "0a90e0dff6446dc43c0d118fd21d8d4dd72498a1a71bb79acb9de230b296301dbeba5d925a5b0282efeb9557d1672146",
+    "sections": [
+      {
+        "gpa": 8388608,
+        "size": 36864,
+        "kind": "Zero"
+      },
+      {
+        "gpa": 8429568,
+        "size": 12288,
+        "kind": "Zero"
+      },
+      {
+        "gpa": 8441856,
+        "size": 4096,
+        "kind": "Secrets"
+      },
+      {
+        "gpa": 8445952,
+        "size": 4096,
+        "kind": "Cpuid"
+      },
+      {
+        "gpa": 8450048,
+        "size": 4096,
+        "kind": "Zero"
+      },
+      {
+        "gpa": 8458240,
+        "size": 126976,
+        "kind": "Zero"
+      },
+      {
+        "gpa": 8454144,
+        "size": 4096,
+        "kind": "KernelHashes"
+      }
+    ],
+    "hash_table_gpa": 8457216,
+    "ap_reset_eip": 8433668
+  },
+  "digests": [
+    {
+      "cpu": "EPYC-Turin",
+      "vcpus": 1,
+      "sev_features": 1,
+      "digest": "6f9e7aa0a2875da2420e6dba4e6fd14634e053b5a5674ec13cd3cbdf45a9f7d72909fb2ddafa68b396b0b1c0539240eb"
+    },
+    {
+      "cpu": "EPYC-Turin",
+      "vcpus": 2,
+      "sev_features": 1,
+      "digest": "46ba3941f0a660db2e1169db841c07e4a3d320c0b8cea0cbe76d02b475bb9b90f6c37e8269b2eaa405afdc74a54d1c95"
+    },
+    {
+      "cpu": "EPYC-Turin",
+      "vcpus": 64,
+      "sev_features": 513,
+      "digest": "0abc0f3d550cfb46627496f49027766c3ada830a2d01a818f1c57f0526d3de0fcf619ccb26237e0fd1bdc71cba062fd2"
+    },
+    {
+      "cpu": "EPYC-Genoa",
+      "vcpus": 16,
+      "sev_features": 1,
+      "digest": "cb4837a74266de1831fd0a4bf748a39a5b50182c903e887030b7af6287248dd62dce25b293ba06c3d23eea2c4caa8fd9"
+    },
+    {
+      "cpu": "EPYC-Milan",
+      "vcpus": 3,
+      "sev_features": 1,
+      "digest": "c104f7ab77a60dd5acffb8938ce8c8a809e82ff5ffa493ce27eb48b8cd7ce284f29afbf78be35889bb36cae69d1bbb01"
+    }
+  ]
+}
